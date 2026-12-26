@@ -41,8 +41,8 @@ This page describes the main request and data flows.
 2. A watcher records expiry or shutdown.
 3. A callback records the decision under the store lock.
 4. Poll with `request_id` and `poll_token` returns `pending`, `approved`, `denied`, or `expired`.
-5. An approved poll rechecks token controls and returns the token one time.
-6. Terminal entries wait up to 5 minutes for collection.
+5. An approved poll rechecks token controls against the original template and returns the token one time.
+6. Terminal entries wait up to 5 minutes for collection and do not count toward the source or agent caps.
 7. A terminal expired entry signals the watcher and logs one expiry line.
 
 ## Enrollment flow

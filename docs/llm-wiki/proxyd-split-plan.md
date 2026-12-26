@@ -44,7 +44,8 @@ The first move is complete. The new repository `agent-proxyd/proxyd` holds the R
 - The current alpha master still speaks MCP only.
 - The current alpha master still requires the OpenBao approval plugin.
 - The executor runs in the master process.
-- `proxyd-core` has a minion Job manifest template and catalog types.
+- `proxyd-core` has a minion Job manifest template, catalog types, and the task/result protocol.
+- `proxyd-minion` runs one bounded task with output limits and a timeout.
 - No code creates Jobs, manages a queue, or collects minion results yet.
 - No provider-neutral non-OpenBao approval or credential provider exists yet.
 - No output audit policy exists yet.
@@ -157,14 +158,14 @@ They share the task protocol, images, and Job lifecycle.
 
 ## Migration steps
 
-1. Fix open plugin bugs #170, #171, #174, and #175 in the optional plugin repository.
+1. Done: Fix open plugin bugs #170, #171, #174, and #175 in the optional plugin repository.
 2. Write the provider-neutral approval, credential, and skill contracts and decision record.
 3. Done: Create `agent-proxyd/proxyd` and move the MCP proxy code, tests, manifests, and images.
 4. Done: Recreate issues for malformed digest, label validation, and handle expiry in `agent-proxyd/proxyd`.
 5. Done: Move the `proxyd` and minion diagrams to `proxyd` docs. Plugin diagrams stay here.
 6. Done: Rewrite the imported MCP proxy baseline in Rust with strict safety guardrails.
 7. Build the `proxyd-cmd` core with a fake provider and contract tests.
-8. Build the one-shot `proxyd-minion` runtime and typed operation images.
+8. Done: Build the one-shot `proxyd-minion` runtime. Typed operation images remain.
 9. Build the master Job queue, secret lifecycle, result capture, and reconciler.
 10. Build at least one non-OpenBao approval provider and credential provider.
 11. Build the audit log and output policy controls.
@@ -184,4 +185,5 @@ They share the task protocol, images, and Job lifecycle.
 - Decide secret redaction rules for command arguments and output.
 - Decide how credential types map to provider adapters.
 
-The split is in progress.
+The plugin side of the split is complete.
+The `proxyd` workspace work continues in `agent-proxyd/proxyd`.

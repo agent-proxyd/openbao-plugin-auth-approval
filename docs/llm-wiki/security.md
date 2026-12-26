@@ -138,7 +138,8 @@ SSH key material stays in a private tmpfs directory and is removed on exit or si
 - Claims are information, not a control.
 - The command proxy daemon is in a separate repository.
 
-## Open security review issues
+## Security review status
 
-- #177: split plan for the `proxyd-cmd` command proxy.
-- #172, #173, and #176 moved to `agent-proxyd/proxyd`.
+The security review issues #170, #171, #174, and #175 are fixed.
+Issues #172, #173, and #176 moved to `agent-proxyd/proxyd` and are fixed there.
+No security review issue is open in this repository.

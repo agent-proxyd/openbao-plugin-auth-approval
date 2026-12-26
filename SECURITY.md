@@ -240,4 +240,6 @@ A wrong poll token collects nothing.
 A terminal result collects one time only.
 An unknown request polls as expired.
 Polling never extends the pending lifetime.
-Async entries count against the pending cap.
+An approved poll rechecks controls against the original template.
+Reviewer overrides apply after the recheck.
+Terminal async entries count toward the global cap only.
