@@ -72,6 +72,8 @@ Other non-ASCII printable characters are escaped.
 Claims are limited to 8 entries, 512 bytes each, and printable ASCII.
 The total prompt is limited to 4096 bytes.
 The review page uses `html/template` escaping.
+Review responses set `Cache-Control: no-store` and a restrictive Content-Security-Policy.
+Review responses deny framing with `X-Frame-Options: DENY`.
 Confirmed or expired review pages show simple HTML status text.
 
 ## Notifier and URL safety
@@ -138,6 +140,5 @@ SSH key material stays in a private tmpfs directory and is removed on exit or si
 
 ## Open security review issues
 
-- #175: review page lacks cache and framing headers.
 - #177: split plan for the `proxyd-cmd` command proxy.
 - #172, #173, and #176 moved to `agent-proxyd/proxyd`.

@@ -211,6 +211,8 @@ So a review URL carries full approval authority.
 That authority ends at decision or expiry.
 Treat the review URL as a secret until then.
 All caller text is HTML-escaped by html/template.
+Review responses set Cache-Control: no-store and deny framing.
+A restrictive Content-Security-Policy permits inline style only.
 The form posts the action token to the callback path.
 Reviewer overrides can lower lifetime only.
 Force single use applies only when the scope sets no use limit.
