@@ -47,6 +47,7 @@ Rate limits bound the prompt rate per source address.
 A valid enrolled token uses the agent rate bucket instead.
 A source address can hold at most 4 pending requests.
 An enrolled agent can hold at most 8 pending requests.
+Terminal async entries do not count toward either cap.
 A pending cap bounds the total waiting requests.
 A refused login sends no notification.
 
