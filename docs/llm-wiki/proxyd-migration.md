@@ -87,10 +87,10 @@ After contributions arrive under AGPL without a CLA, relicensing needs contribut
 
 ## Current status
 
-- The new `agent-proxyd/proxyd` repository has the Rust workspace and the ported MCP proxy.
+- The new `agent-proxyd/proxyd` repository has the Rust workspace, the ported MCP proxy, and the one-shot `proxyd-minion` runtime.
 - The Rust port keeps the existing security tests for auth, paths, handles, rates, TLS, file modes, redirects, and cross-agent isolation.
 - The plugin repository removed the old MCP proxy code and deployment manifests.
-- The plugin repository still has the optional provider fixes #170, #171, #174, and #175.
-- The next work is the provider-neutral core, a non-OpenBao provider path, the Job queue, the minion runtime, and the output audit policy.
+- The plugin repository fixed security issues #170, #171, #174, and #175.
+- The next work is the provider-neutral core, a non-OpenBao provider path, the Job queue, typed operation images, and the output audit policy.
 
 See [proxyd-split-plan.md](proxyd-split-plan.md) for the detailed plan.
