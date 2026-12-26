@@ -683,10 +683,11 @@ func (b *backend) handlePoll(ctx context.Context, req *logical.Request, d *frame
 	}
 	if result.state == "approved" {
 		// Approval may predate an agent disable, delete,
-		// rotation, or policy change. Recheck before
-		// the mint.
+		// rotation, or policy change. Recheck the original
+		// template before the mint. Reviewer overrides
+		// apply only to the returned auth.
 		if err := b.recheckIssuance(ctx, req.Storage,
-			result.entry, result.auth); err != nil {
+			result.entry, result.entry.authTemplate); err != nil {
 			return logical.ErrorResponse(err.Error()), nil
 		}
 		resp.Auth = result.auth
