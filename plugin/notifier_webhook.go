@@ -56,7 +56,10 @@ func newWebhookNotifier(deps NotifierDeps) (Notifier, error) {
 	if client == nil {
 		// The backend supplies the cached client from #14.
 		// This fallback keeps a bounded timeout in tests.
-		client = &http.Client{Timeout: 10 * time.Second}
+		client = &http.Client{
+			Timeout:       10 * time.Second,
+			CheckRedirect: refuseRedirects,
+		}
 	}
 	return &webhookNotifier{
 		endpoint: endpoint,

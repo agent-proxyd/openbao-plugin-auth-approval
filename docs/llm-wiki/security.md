@@ -77,6 +77,7 @@ Confirmed or expired review pages show simple HTML status text.
 Notifier and callback URLs require HTTPS except on loopback IPs.
 The outbound HTTP client uses TLS 1.2 minimum and a 10 second timeout.
 The client refuses every redirect.
+The fallback clients in each notifier refuse redirects too.
 The cached client digest covers CA bundle and TLS server name.
 A changed URL clears secrets bound to the old endpoint.
 Config reads never return a secret value.
@@ -136,7 +137,6 @@ SSH key material stays in a private tmpfs directory and is removed on exit or si
 
 - #170: async poll refuses reviewer overrides.
 - #171: terminal async entries count toward pending caps.
-- #174: notifier fallback clients follow redirects.
 - #175: review page lacks cache and framing headers.
 - #177: split plan for the `proxyd-cmd` command proxy.
 - #172, #173, and #176 moved to `agent-proxyd/proxyd`.
