@@ -52,6 +52,8 @@ Pending requests live in one active node.
 A performance standby forwards to the active node.
 A reload, seal, or HA step-down cancels waiting requests.
 Pending caps: 16 total by default, 4 per source address, 8 per enrolled agent.
+Per-source and per-agent caps count only live pending requests.
+Terminal async entries count toward the global cap until poll or grace.
 A source address and an enrolled agent can also be rate limited.
 The source token bucket has burst 4 and refill 0.1 per second.
 The bucket table has 4096 entries and evicts the oldest entry when full.
@@ -109,7 +111,8 @@ Before the token mint, the plugin reloads current storage.
 It checks policies, enrollment, scope, token lifetime, max lifetime, use limit, required claims, default policy option, and source binding.
 Any change refuses the login.
 This covers sync and async issuance.
-Current open bug #170 tracks async reviewer overrides failing this check.
+The async recheck compares the original token template.
+Reviewer overrides apply only to the returned token.
 
 ## Helper security
 
@@ -135,8 +138,6 @@ SSH key material stays in a private tmpfs directory and is removed on exit or si
 
 ## Open security review issues
 
-- #170: async poll refuses reviewer overrides.
-- #171: terminal async entries count toward pending caps.
 - #175: review page lacks cache and framing headers.
 - #177: split plan for the `proxyd-cmd` command proxy.
 - #172, #173, and #176 moved to `agent-proxyd/proxyd`.

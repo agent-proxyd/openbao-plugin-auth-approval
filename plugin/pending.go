@@ -150,12 +150,22 @@ func (s *pendingStore) add(entry *pendingEntry) bool {
 	return s.addBounded(entry, 0)
 }
 
+// isLivePending reports whether the entry waits for a
+// decision. Terminal async entries stay for poll collection
+// or the grace timer. They do not count toward the
+// per-source or per-agent pending caps.
+func (e *pendingEntry) isLivePending() bool {
+	return !e.decided && (e.state == "" || e.state == "pending")
+}
+
 // addBounded stores one entry under a size cap.
 // A cap of zero means no cap. It returns false when full.
 // It never evicts a live entry to make room. A terminal
 // denied or expired async entry may leave early. Its
 // outcome holds no token. An approved entry never leaves
 // before collection. Unpolled denials cannot wedge the cap.
+// Per-source and per-agent caps count only live pending
+// entries. The global cap counts every entry.
 func (s *pendingStore) addBounded(entry *pendingEntry, max int) bool {
 	s.mu.Lock()
 	defer s.mu.Unlock()
@@ -165,7 +175,7 @@ func (s *pendingStore) addBounded(entry *pendingEntry, max int) bool {
 	if entry.sourceAddr != "" {
 		count := 0
 		for _, old := range s.entries {
-			if old.sourceAddr == entry.sourceAddr {
+			if old.sourceAddr == entry.sourceAddr && old.isLivePending() {
 				count++
 			}
 		}
@@ -176,7 +186,7 @@ func (s *pendingStore) addBounded(entry *pendingEntry, max int) bool {
 	if entry.agentName != "" {
 		count := 0
 		for _, old := range s.entries {
-			if old.agentName == entry.agentName {
+			if old.agentName == entry.agentName && old.isLivePending() {
 				count++
 			}
 		}
