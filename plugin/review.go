@@ -39,12 +39,24 @@ func pathReview(b *backend) *framework.Path {
 }
 
 // htmlResponse builds one raw HTML response.
+// The review page holds the action token. No cache or
+// frame may keep or show the live form.
 func htmlResponse(status int, body string) *logical.Response {
-	return &logical.Response{Data: map[string]interface{}{
-		logical.HTTPContentType: "text/html; charset=utf-8",
-		logical.HTTPRawBody:     []byte(body),
-		logical.HTTPStatusCode:  status,
-	}}
+	return &logical.Response{
+		Data: map[string]interface{}{
+			logical.HTTPContentType: "text/html; charset=utf-8",
+			logical.HTTPRawBody:     []byte(body),
+			logical.HTTPStatusCode:  status,
+		},
+		Headers: map[string][]string{
+			"Cache-Control":           {"no-store"},
+			"Pragma":                  {"no-cache"},
+			"Content-Security-Policy": {"default-src 'none'; style-src 'unsafe-inline'; form-action 'self'; frame-ancestors 'none'; base-uri 'none'"},
+			"X-Frame-Options":         {"DENY"},
+			"X-Content-Type-Options":  {"nosniff"},
+			"Referrer-Policy":         {"no-referrer"},
+		},
+	}
 }
 
 const reviewCSS = `<style>
