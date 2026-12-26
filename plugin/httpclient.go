@@ -32,6 +32,12 @@ func transportDigest(cfg *mountConfig) string {
 	return hex.EncodeToString(h.Sum(nil))
 }
 
+// refuseRedirects stops the outbound client before a redirect.
+// A redirect must not receive a bearer token or action body.
+func refuseRedirects(*http.Request, []*http.Request) error {
+	return http.ErrUseLastResponse
+}
+
 // buildHTTPClient constructs the outbound client from config:
 // system roots plus the optional custom CA bundle, TLS 1.2
 // minimum, optional server name override, bounded timeouts.
@@ -67,9 +73,7 @@ func buildHTTPClient(cfg *mountConfig) (*http.Client, error) {
 		Timeout:   outboundTimeout,
 		// Never follow a redirect. A redirect can send the
 		// capability token body to another address.
-		CheckRedirect: func(*http.Request, []*http.Request) error {
-			return http.ErrUseLastResponse
-		},
+		CheckRedirect: refuseRedirects,
 	}, nil
 }
 
